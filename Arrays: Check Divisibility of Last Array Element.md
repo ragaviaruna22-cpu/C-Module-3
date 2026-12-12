@@ -19,9 +19,45 @@ To create a C program that reads `n` integers into an array and determines if th
 7. Return `0` to indicate successful execution.
 
 ## 🧾 Program
-Add Code Here
+```python
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    int a[10];
+
+    printf("Enter the number of elements (up to 10): ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 10) {
+        printf("Invalid number of elements. Please enter a value between 1 and 10.\n");
+        return 1;
+    }
+
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+    }
+
+    printf("The last element is: %d\n", a[n - 1]);
+
+    if (a[n - 1] % 2 == 0) {
+        printf("The last element (%d) is divisible by 2.\n", a[n - 1]);
+    } else {
+        printf("The last element (%d) is not divisible by 2.\n", a[n - 1]);
+    }
+
+    return 0;
+}
+```
 
 ## Sample Output
-
+```text
+Enter the number of elements (up to 10): 4
+Enter 4 integers:
+12 7 25 18
+The last element is: 18
+The last element (18) is divisible by 2.
+```
 ## Result
-
+The C program successfully reads n elements into the array a, accesses the last element at index n - 1, and checks whether it is divisible by 2.
