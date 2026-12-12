@@ -23,9 +23,43 @@ To write a C program that calculates the EMI for a loan using a function **witho
 6. Stop the program.
 
 ## 🧾Program
-Add Code Here
+```python
+#include <stdio.h>
+#include <math.h>
+
+void calculateEMI(double p, double r, int t) {
+    double monthlyRate = r / (12.0 * 100.0);
+    double powerTerm = pow(1.0 + monthlyRate, t);
+    double emi = (p * monthlyRate * powerTerm) / (powerTerm - 1.0);
+
+    printf("Monthly EMI: %.2f\n", emi);
+}
+
+int main() {
+    double p, r;
+    int t;
+
+    printf("Enter principal amount (p): ");
+    scanf("%lf", &p);
+
+    printf("Enter annual rate of interest in %% (r): ");
+    scanf("%lf", &r);
+
+    printf("Enter loan duration in months (t): ");
+    scanf("%d", &t);
+
+    calculateEMI(p, r, t);
+
+    return 0;
+}
+```
 
 ## Sample Output
-
+```text
+Enter principal amount (p): 100000
+Enter annual rate of interest in % (r): 12
+Enter loan duration in months (t): 12
+Monthly EMI: 8884.88
+```
 ## Result
-
+The C program successfully reads the principal amount, annual interest rate, and tenure in months, converts the interest rate to a monthly rate, and calculates the Equated Monthly Installment (EMI) using a function with no return type and arguments.
