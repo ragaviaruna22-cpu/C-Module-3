@@ -17,9 +17,41 @@ To write a C program that replaces all odd elements of an array with `'O'`.
 5. Print each result separated by a space.
 
 ## 🧾Program
-Add Code Here
+```python
+#include <stdio.h>
+
+int main() {
+    int i, n, a[100];
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &a[i]);
+    }
+
+    printf("Modified array elements:\n");
+    for (i = 0; i < n; i++) {
+        if (a[i] % 2 != 0) {
+            printf("O ");
+        } else {
+            printf("%d ", a[i]);
+        }
+    }
+
+    return 0;
+}
+```
 
 ## Sample Output
+```text
+Enter the number of elements: 5
+Enter 5 integers:
+10 15 22 33 40
+Modified array elements:
+10 O 22 O 40
+```
 
 ## Result
-
+The C program successfully reads n integers into the array a and prints 'O' in place of every odd element while keeping even elements unchanged.
