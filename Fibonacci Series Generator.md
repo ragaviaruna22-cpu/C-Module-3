@@ -19,9 +19,47 @@ To write a program to generate the Fibonacci series for `n` numbers using a func
    - Return 0 to indicate successful program termination.
 
 ## 🧾Program
-Add Code Here
+```python
+#include <stdio.h>
+
+void fib() {
+    int n, a = 0, b = 1, next, i;
+
+    printf("Enter the number of terms: ");
+    scanf("%d", &n);
+
+    if (n <= 0) {
+        printf("Please enter a positive integer.\n");
+        return;
+    }
+
+    if (n == 1) {
+        printf("Fibonacci series: %d\n", a);
+        return;
+    }
+
+    printf("Fibonacci series: %d %d", a, b);
+
+    for (i = 3; i <= n; i++) {
+        next = a + b;
+        printf(" %d", next);
+        a = b;
+        b = next;
+    }
+
+    printf("\n");
+}
+
+int main() {
+    fib();
+    return 0;
+}
+```
 
 ## Sample Output
-
+```text
+Enter the number of terms: 7
+Fibonacci series: 0 1 1 2 3 5 8
+```
 ## Result
-
+The C program successfully generates the Fibonacci series for n terms using the fib() function with no return type and no arguments.
